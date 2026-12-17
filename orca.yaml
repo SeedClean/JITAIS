@@ -2,3 +2,10 @@ scripts:
   setup: |
     node config/scripts/development/setup/run-internal-dev-setup.mjs
     pnpm install
+
+environmentRecipes:
+  - id: docker-ssh
+    name: Docker (SSH)
+    create: ./scripts/orca-vm/docker-create.sh
+    destroy: ./scripts/orca-vm/docker-destroy.sh
+    passEnv: [GH_TOKEN, GITHUB_TOKEN, ORCA_DOCKER_IMAGE]

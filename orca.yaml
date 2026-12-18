@@ -6,6 +6,6 @@ scripts:
 environmentRecipes:
   - id: docker-ssh
     name: Docker (SSH)
-    create: ./scripts/orca-vm/docker-create.sh
-    destroy: ./scripts/orca-vm/docker-destroy.sh
+    create: ./config/scripts/orca-vm/docker-create.sh
+    destroy: ./config/scripts/orca-vm/docker-destroy.sh
     passEnv: [GH_TOKEN, GITHUB_TOKEN, ORCA_DOCKER_IMAGE]

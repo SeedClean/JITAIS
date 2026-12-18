@@ -5,7 +5,7 @@ This recipe requires Docker, Node.js, OpenSSH and the GitHub CLI on the host. It
 Build and authenticate the image locally:
 
 ```sh
-docker build -t jitais-orca-base scripts/orca-vm
+docker build -t jitais-orca-base config/scripts/orca-vm
 docker run -d --name jitais-orca-auth --entrypoint sleep jitais-orca-base infinity
 docker exec -it --user orca jitais-orca-auth codex login --device-auth
 docker exec --user orca jitais-orca-auth codex login status

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 export ORCA_BACKGROUND_LAUNCH=1
-cd "$(dirname "$0")/../.."
+cd "$(dirname "$0")/../../.."
 image="${ORCA_DOCKER_IMAGE:-jitais-orca-authenticated}"
 instance="${ORCA_VM_INSTANCE_ID:-$(date +%s)-$$}"
 name="orca-jitais-$(printf '%s' "$instance" | tr -c '[:alnum:]_.-' '-')"

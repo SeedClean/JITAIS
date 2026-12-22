@@ -19,6 +19,7 @@ import {
   type WindowTitleStatusLevel,
   type WindowTitleStatusPorts
 } from './window-title-status-coordinator'
+import { BRAND } from '../../shared/brand/brand'
 
 export {
   WindowTitleStatusCoordinator,
@@ -62,7 +63,7 @@ export const clearWindowTitleAgentStatus = (paneKey: string): void =>
 
 const formatFullWindowBaseTitle = (windowKey: string, ownedTitle: string): string =>
   windowKey === MAIN_WINDOW_KEY || !ownedTitle || ownedTitle === windowKey
-    ? 'Orca'
+    ? BRAND.name
     : translateMain('menu.windowTitleFormat', '{{title}} — Orca', { title: ownedTitle })
 
 export type WindowTitleSource = {
@@ -89,7 +90,7 @@ export function installWindowTitleCoordinator(source: WindowTitleSource): {
     getBaseTitle: (windowKey) =>
       formatFullWindowBaseTitle(windowKey, source.describeWindowTitle(windowKey)),
     getAllBaseTitles: () => {
-      const titles = new Map<string, string>([[MAIN_WINDOW_KEY, 'Orca']])
+      const titles = new Map<string, string>([[MAIN_WINDOW_KEY, BRAND.name]])
       for (const [windowKey, ownedTitle] of source.describeAllWindowTitles()) {
         titles.set(windowKey, formatFullWindowBaseTitle(windowKey, ownedTitle))
       }

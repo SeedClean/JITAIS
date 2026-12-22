@@ -1,6 +1,7 @@
 /** Keep bundle-keyed coordination outside the macOS app being replaced so desktop installs can park supervised serve processes. */
 import { createHash } from 'node:crypto'
 import { dirname, join, win32 } from 'node:path'
+import { BRAND } from '../../brand/brand'
 
 /** launchd label prefix `orca serve service install` writes; only those supervisors register. */
 export const SERVE_LAUNCHD_LABEL_PREFIX = 'com.stablyai.orca.serve'
@@ -194,7 +195,7 @@ export function windowsLocalAppDataRoot(
 }
 
 export function windowsInstallLockPath(localAppDataRoot: string): string {
-  return join(localAppDataRoot, 'Orca', 'install.lock')
+  return join(localAppDataRoot, BRAND.name, 'install.lock')
 }
 
 /** Pure ASCII PID written by NSIS; reject empty or malformed contents so stale bytes never hold. */

@@ -1,6 +1,7 @@
 import type { ConnectCurrentOrcaProfileResult } from '../../../shared/orca-profiles/orca-profiles'
 import { englishTranslate } from '../../../shared/i18n/english-translate'
 import { getRuntimeDesktopSurface } from '../../runtime/construction/runtime-desktop-surface'
+import { BRAND } from '../../../shared/brand/brand'
 
 const callbackTranslate = () => getRuntimeDesktopSurface().translateNotification ?? englishTranslate
 
@@ -133,7 +134,7 @@ export function orcaCallbackSuccessPage(heading: string, line?: string): string 
  */
 export const orcaCallbackReceivedPage = (): string => {
   const translate = callbackTranslate()
-  return `${pageStart('Orca')}${pageMain(
+  return `${pageStart(BRAND.name)}${pageMain(
     translate('bots.toolApp.finishing', 'Finishing sign-in…'),
     null,
     'waiting',

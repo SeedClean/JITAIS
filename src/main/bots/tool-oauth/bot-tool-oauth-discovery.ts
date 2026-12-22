@@ -10,6 +10,7 @@ import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
 import { getMainHttpClient } from '../../network/http-client'
 import { isSecureOAuthEndpoint, secureOAuthFetch, type OAuthFetch } from './secure-oauth-fetch'
 import type { AddressLookup } from './oauth-endpoint-address'
+import { BRAND } from '../../../shared/brand/brand'
 
 /** Where an app signs Orca in, as discovery found it. */
 export type BotToolAuthServer = {
@@ -77,7 +78,7 @@ async function probe(url: string, options: BotToolDiscoveryOptions) {
         params: {
           protocolVersion,
           capabilities: {},
-          clientInfo: { name: 'Orca', version: '1' }
+          clientInfo: { name: BRAND.name, version: '1' }
         }
       })
     })

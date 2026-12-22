@@ -3,6 +3,7 @@ import type { BrowserSessionProfile } from '../../../../../shared/browser/worksp
 import { translate } from '@/i18n/i18n'
 import { translateBrowserSessionProfileLabel } from '@/lib/browser/profiles/browser-session-profile-label'
 import { useAppStore } from '@/store'
+import { BRAND } from '../../../../../shared/brand/brand'
 
 export function browserPageExists(tabId: string): boolean {
   return Object.values(useAppStore.getState().browserPagesByWorkspace).some((pages) =>
@@ -18,7 +19,7 @@ export function describeBrowserPageAttachFailure(
     reason === 'cookies_incomplete'
       ? translate('auto.App.12e77cf12b', 'Session restore failed')
       : translate('browser.cookieImport.errors.readFailed', 'Could not read {{browser}} cookies.', {
-          browser: 'Orca'
+          browser: BRAND.name
         })
   if (reason === 'keychain_locked') {
     const unlock = translate(

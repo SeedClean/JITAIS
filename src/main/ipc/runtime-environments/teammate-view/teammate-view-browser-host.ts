@@ -26,6 +26,7 @@ import {
   onTeammateViewRetentionChange,
   openTeammateViewStream
 } from './teammate-view-channel'
+import { BRAND } from '../../../../shared/brand/brand'
 
 const VIEW_PAIRING_REVISION = 1
 
@@ -132,7 +133,7 @@ export async function prepareTeammateViewBrowserPlacement(
   if (!status.ok) {
     throw new RemoteRuntimeClientError(status.error.code, status.error.message)
   }
-  const environment = linkTeammateView(args.selector, status.result.machineName ?? 'Orca')
+  const environment = linkTeammateView(args.selector, status.result.machineName ?? BRAND.name)
   return prepareBrowserClientHostPlacement({
     selector: environment.id,
     expectedPairingRevision: args.expectedPairingRevision,

@@ -146,6 +146,8 @@ const transforms = {
       ...(process.env.ORCA_UNIT_ZOD_BUNDLE
         ? [{ find: /^zod$/, replacement: process.env.ORCA_UNIT_ZOD_BUNDLE }]
         : []),
+      // Tests check the source product: the fork's brand.json must not change their results.
+      { find: /^.*\/brand\.json$/, replacement: resolve('config/vitest-upstream-brand.json') },
       ...createWorkspaceSourceResolver().aliases,
       { find: '@renderer', replacement: resolve('src/renderer/src') },
       { find: '@', replacement: resolve('src/renderer/src') },

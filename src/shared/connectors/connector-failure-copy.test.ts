@@ -1,5 +1,6 @@
 // Pins the local connectors' failure and paused lines to orca-cloud's connector-copy.ts wording.
 import { expect, it } from 'vitest'
+import { brandText } from '../brand/brand'
 import { botPausedSentence, connectorFailureSentence } from './connector-failure-copy'
 
 const AT = Date.UTC(2026, 11, 15, 12, 0)
@@ -41,21 +42,23 @@ it('words each failure as the cloud does, without mentions', () => {
     botPausedSentence('Scout', true),
     botPausedSentence('Scout', false)
   ]
-  expect(lines).toEqual([
-    'Scout can’t use Codex until the bot’s owner signs in again.',
-    'Orca can’t use its agent until the bot’s owner signs in again.',
-    'The bot’s owner’s Claude Code account is out of usage until 9:00 AM EST. Send again then.',
-    'The bot’s owner’s Codex account hit its weekly limit until Fri 12:00 PM UTC. Send again then.',
-    'The bot’s owner’s agent account is out of usage for now. Try again later.',
-    'Codex isn’t set up on the bot’s owner’s Mac, so Scout can’t run.',
-    'The agent isn’t set up on the bot’s owner’s PC, so Orca can’t run.',
-    'Scout’s folder is missing on the bot’s owner’s Mac, so it can’t run.',
-    'The folder is missing on the bot’s owner’s computer.',
-    'Codex ran into an error, so Scout stopped. Send again to retry.',
-    'Lost track of this on the bot’s owner’s Mac. It may still finish. Check Orca.',
-    'Scout is paused. Turn it back on in Orca.',
-    'Scout is paused. Ask the bot’s owner to turn it back on.'
-  ])
+  expect(lines).toEqual(
+    [
+      'Scout can’t use Codex until the bot’s owner signs in again.',
+      'Orca can’t use its agent until the bot’s owner signs in again.',
+      'The bot’s owner’s Claude Code account is out of usage until 9:00 AM EST. Send again then.',
+      'The bot’s owner’s Codex account hit its weekly limit until Fri 12:00 PM UTC. Send again then.',
+      'The bot’s owner’s agent account is out of usage for now. Try again later.',
+      'Codex isn’t set up on the bot’s owner’s Mac, so Scout can’t run.',
+      'The agent isn’t set up on the bot’s owner’s PC, so Orca can’t run.',
+      'Scout’s folder is missing on the bot’s owner’s Mac, so it can’t run.',
+      'The folder is missing on the bot’s owner’s computer.',
+      'Codex ran into an error, so Scout stopped. Send again to retry.',
+      'Lost track of this on the bot’s owner’s Mac. It may still finish. Check Orca.',
+      'Scout is paused. Turn it back on in Orca.',
+      'Scout is paused. Ask the bot’s owner to turn it back on.'
+    ].map(brandText)
+  )
 })
 
 it('names the model only for per-model weekly limits', () => {

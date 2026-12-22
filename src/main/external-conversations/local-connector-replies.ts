@@ -15,6 +15,7 @@ import { connectorPostAttempts } from './connector-post-attempts'
 import { parseTelegramConversationExternalId } from '../telegram/telegram-addressing'
 import { telegramReplyAccount } from '../telegram/telegram-bridge-delivery'
 import { larkReplyAccount, parseLarkConversationExternalId } from '../lark/lark-message-text'
+import { BRAND } from '../../shared/brand/brand'
 
 type Filled = JournalConnectorReplyRow & { fill: NonNullable<JournalConnectorReplyRow['fill']> }
 
@@ -207,7 +208,7 @@ export function localFailureText(
 export function localReplyText(
   fill: Filled['fill'],
   botName?: string,
-  hostName = 'Orca'
+  hostName = BRAND.name
 ): string | null {
   const { outcome, prose, toolsRan } = fill
   if (outcome === 'quiet' || outcome === 'unattributed' || outcome === 'stop_covered') {

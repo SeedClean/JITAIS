@@ -31,6 +31,7 @@ import {
   getGeneralWorkspaceSettingKeywords
 } from './general-search'
 import { GENERAL_SETTING_ANCHORS } from './general-setting-anchors'
+import { brandText } from '../../../../../shared/brand/brand'
 
 describe('Remaining settings search keywords and gates across locales', () => {
   afterAll(async () => {
@@ -48,7 +49,7 @@ describe('Remaining settings search keywords and gates across locales', () => {
       'verschachteln'
     )
     expect(getGeneralWorkspaceSettingKeywords(GENERAL_SETTING_ANCHORS.worktrees)).toContain(
-      'Nicht-Orca'
+      brandText('Nicht-Orca')
     )
     expect(getGeneralWorkspaceSettingKeywords(GENERAL_SETTING_ANCHORS.worktrees)).toContain(
       'Anzeigen'
@@ -77,7 +78,7 @@ describe('Remaining settings search keywords and gates across locales', () => {
     await setRendererUiLanguage('ja')
 
     expect(matchesSettingsSearch('ネスト', getGeneralPaneSearchEntries())).toBe(true)
-    expect(matchesSettingsSearch('Orca 以外', getGeneralPaneSearchEntries())).toBe(true)
+    expect(matchesSettingsSearch(brandText('Orca 以外'), getGeneralPaneSearchEntries())).toBe(true)
     expect(matchesSettingsSearch('サプライチェーン', [getUpdateDelaySearchEntry()])).toBe(true)
     expect(matchesSettingsSearch('延期', [getUpdateDelaySearchEntry()])).toBe(true)
     expect(matchesSettingsSearch('すべて更新', [getRemoteServerUpdatesSearchEntry()])).toBe(true)

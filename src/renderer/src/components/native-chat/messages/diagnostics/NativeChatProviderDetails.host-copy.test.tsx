@@ -6,6 +6,7 @@ import { HOST_COPY } from '../../../../../../shared/host-copy/host-copy'
 import type { NativeChatTextBlock } from '../../../../../../shared/native-chat/native-chat-types'
 import { nativeChatNoticeBlock } from '../../../../../../shared/native-chat/transcript/notices/native-chat-notice'
 import { ProviderFrameRow } from './NativeChatProviderDetails'
+import { brandText } from '../../../../../../shared/brand/brand'
 
 // What the host writes for an unmodeled Claude content part: no tone, no presentation.
 function fallbackRow(text: string): NativeChatTextBlock {
@@ -31,7 +32,7 @@ it('reads the fallback row in the UI language on its provider-frame row', async 
   expect(nativeChatNoticeBlock([block])).toBeUndefined()
   await setRendererUiLanguage('zh-Hant')
   render(<ProviderFrameRow block={block} />)
-  expect(screen.getByText('Claude 傳送了 Orca 目前還無法顯示的內容')).toBeTruthy()
+  expect(screen.getByText(brandText('Claude 傳送了 Orca 目前還無法顯示的內容'))).toBeTruthy()
 })
 
 it("keeps any other provider-frame row's words", async () => {

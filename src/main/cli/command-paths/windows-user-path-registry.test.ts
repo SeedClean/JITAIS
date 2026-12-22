@@ -5,6 +5,7 @@ import {
   type WindowsNativeRegistryModule
 } from '../../windows/windows-native-registry'
 import { WindowsUserPathRegistryReader } from './windows-user-path-registry'
+import { brandText } from '../../../shared/brand/brand'
 
 function createRegistry(
   getRegistryKey: WindowsNativeRegistryModule['getRegistryKey']
@@ -33,7 +34,7 @@ describe('WindowsUserPathRegistryReader localization', () => {
     })
     expect(await missingKey.read()).toEqual({
       state: 'unknown',
-      detail: 'Orca could not read the Windows user PATH registry key.'
+      detail: brandText('Orca could not read the Windows user PATH registry key.')
     })
 
     const unsupportedFormat = new WindowsUserPathRegistryReader({
@@ -55,7 +56,7 @@ describe('WindowsUserPathRegistryReader localization', () => {
     })
     expect(await thrownRead.read()).toEqual({
       state: 'unknown',
-      detail: 'Orca could not read the Windows user PATH registry value.'
+      detail: brandText('Orca could not read the Windows user PATH registry value.')
     })
   })
 
@@ -86,7 +87,7 @@ describe('WindowsUserPathRegistryReader localization', () => {
     })
     expect(await missingKey.read()).toEqual({
       state: 'unknown',
-      detail: 'Orca 無法讀取 Windows 使用者 PATH 登錄機碼。'
+      detail: brandText('Orca 無法讀取 Windows 使用者 PATH 登錄機碼。')
     })
     expect(await unsupportedFormat.read()).toEqual({
       state: 'unknown',
@@ -94,7 +95,7 @@ describe('WindowsUserPathRegistryReader localization', () => {
     })
     expect(await thrownRead.read()).toEqual({
       state: 'unknown',
-      detail: 'Orca 無法讀取 Windows 使用者 PATH 登錄值。'
+      detail: brandText('Orca 無法讀取 Windows 使用者 PATH 登錄值。')
     })
 
     await setMainUiLanguage('en')
@@ -105,7 +106,7 @@ describe('WindowsUserPathRegistryReader localization', () => {
     })
     expect(await missingKey.read()).toEqual({
       state: 'unknown',
-      detail: 'Orca could not read the Windows user PATH registry key.'
+      detail: brandText('Orca could not read the Windows user PATH registry key.')
     })
   })
 })

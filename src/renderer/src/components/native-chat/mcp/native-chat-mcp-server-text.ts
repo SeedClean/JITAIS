@@ -9,6 +9,7 @@ import {
 import { urlHost } from '@/components/settings/mcp-servers/mcp-server-words'
 import type { Translate } from '@/i18n/use-translate'
 import type { AgentSessionMcpPanelState } from '../../../../../shared/agent-session/view/use-agent-session-mcp-panel'
+import { BRAND } from '../../../../../shared/brand/brand'
 
 export const isTrayAtRest = (state: AgentSessionMcpPanelState): boolean =>
   state.result?.status === 'not-running' ||
@@ -19,7 +20,7 @@ export const isTrayAtRest = (state: AgentSessionMcpPanelState): boolean =>
 export function mcpSourceLabel(source: string, t: Translate): string {
   switch (source) {
     case 'orca':
-      return 'Orca'
+      return BRAND.name
     case 'claudeai':
       return 'claude.ai'
     case 'project':

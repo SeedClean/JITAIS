@@ -12,6 +12,7 @@ import {
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import { PICKABLE_BOT_MASCOT_IDS, isBotMascotId, mascotAvatar } from '../../../../shared/bot-avatar'
 import type { Bot } from '../../../../shared/bot-types'
+import { randomBotPortrait } from './bot-default-portraits'
 import { botErrorMessage } from './bot-presentation'
 import { useBotMascotLook, type BotOutfitArt } from './bot-mascot-look'
 import { wornBotOutfit, type BotAvatarOutfit } from '../../../../shared/bots/bot-avatar-outfit'
@@ -97,8 +98,11 @@ export function useNewBotPicture(
   const t = useTranslate()
   const [choiceKey] = useState(newAvatarDraftKey)
   const [dirty, setDirty] = useState(false)
+  // Without a shared picture or a proposed mascot, the bot opens on a person's portrait.
+  const [portrait] = useState(() => (initialUpload || mascot ? undefined : randomBotPortrait()))
+  const firstUpload = initialUpload ?? portrait
   const [value, setValue] = useState<BotPictureValue>(() =>
-    initialUpload ? { kind: 'custom' } : firstMascot(mascot)
+    firstUpload ? { kind: 'custom' } : firstMascot(mascot)
   )
   const [picked, setColor] = useState<string | null>(look?.color ?? null)
   const [description, setDescription] = useState('')
@@ -106,7 +110,7 @@ export function useNewBotPicture(
   const [pickedOutfit, setOutfit] = useState<string | null>(look?.outfit ?? null)
   const outfit = host.outfits ? wornBotOutfit(pickedOutfit) : null
   const [upload, setUpload] = useState<NewBotUpload | null>(() =>
-    initialUpload ? { png: initialUpload, after: -1 } : null
+    firstUpload ? { png: firstUpload, after: -1 } : null
   )
   const custom = upload && {
     src: `data:image/png;base64,${upload.png}`,
@@ -189,8 +193,8 @@ export function useNewBotPicture(
       setDescription('')
       setColor(look?.color ?? null)
       setOutfit(look?.outfit ?? null)
-      setValue(initialUpload ? { kind: 'custom' } : firstMascot(mascot))
-      setUpload(initialUpload ? { png: initialUpload, after: -1 } : null)
+      setValue(firstUpload ? { kind: 'custom' } : firstMascot(mascot))
+      setUpload(firstUpload ? { png: firstUpload, after: -1 } : null)
     },
     choiceKey
   }

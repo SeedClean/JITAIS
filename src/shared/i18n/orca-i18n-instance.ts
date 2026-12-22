@@ -6,6 +6,7 @@ import i18next, {
   type ReadCallback,
   type TOptions
 } from 'i18next'
+import { brandTerms, brandText } from '../brand/brand'
 import { withEnglishPluralDefault } from './i18n-plural-family'
 import { isPseudoLocalizationLocale, pseudoLocalizeString } from './pseudo-localization'
 import { DEFAULT_UI_LOCALE } from './ui-locale'
@@ -50,6 +51,12 @@ export function createOrcaI18n(options: {
   }
 
   i18n.use(backend)
+  i18n.use({
+    type: 'postProcessor',
+    name: 'brand',
+    process: (value: string, _key: unknown, _options: unknown, translator: { language?: string }) =>
+      brandTerms(brandText(value), translator.language)
+  })
   for (const module of options.modules ?? []) {
     i18n.use(module)
   }
@@ -65,6 +72,7 @@ export function createOrcaI18n(options: {
     // An empty catalog value falls back to English instead of rendering blank.
     returnEmptyString: false,
     interpolation: { escapeValue: false },
+    postProcess: ['brand'],
     ...options.initOptions
   })
 

@@ -1,5 +1,5 @@
 <h1 align="center">
-  <a href="https://orca.dev"><img src="resources/build/icon.png" alt="Orca" width="64" valign="middle" /></a> Orca
+  <a href="https://orca.dev"><img src="resources/build/icon.png" alt="Jais" width="64" valign="middle" /></a> Jais
 </h1>
 
 <p align="center">
@@ -14,6 +14,20 @@
 <p align="center">
   <sub><a href="docs/readme/README.zh-CN.md">中文</a> · <a href="docs/readme/README.ja.md">日本語</a> · <a href="docs/readme/README.ko.md">한국어</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.pt.md">Português</a> · <a href="docs/readme/README.tr.md">Türkçe</a> · <a href="docs/readme/README.ru.md">Русский</a> · <a href="docs/readme/README.uk.md">Українська</a></sub>
 </p>
+
+## Branding
+
+The product name and app id live in [`brand.json`](brand.json); catalog strings, window titles, notifications and the packaged app read it, so renaming is one edit. The logo and every icon render from one geometry in `config/scripts/branding/generate-brand-assets.mjs`; edit it and rerun:
+
+```sh
+node config/scripts/branding/generate-brand-assets.mjs
+```
+
+`brand.json` also holds three product switches:
+
+- `updates`: `false` turns the updater off (its feed is the upstream release channel).
+- `terms`: per language, words shown under another name, such as bot as agent.
+- `portraitAvatars`: `true` opens each new bot on a photo from `resources/bot-portraits` instead of a mascot. Replace those files with square PNGs (512 to 2000 px, at most 2 MB) you have the rights to use.
 
 <h2 align="center">Bots inside your agent IDE.</h2>
 

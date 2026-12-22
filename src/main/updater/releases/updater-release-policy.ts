@@ -3,6 +3,7 @@ import { isDeepStrictEqual } from 'node:util'
 import { isPerfPrereleaseAppVersion } from '../../../shared/app-lifecycle/identity/app-version'
 import type { OrcaCloudTeamPolicy } from '../../../shared/orca-profiles/orca-cloud-team-policy'
 import type { UpdateCheckVariant } from '../lifecycle/updater-types'
+import { BRAND } from '../../../shared/brand/brand'
 import { compareVersions, isPrereleaseVersion, isValidVersion } from './updater-fallback'
 import {
   getVersionChannel,
@@ -36,9 +37,12 @@ export function isTeamUpdatesDisabled(
   currentVersion?: string
 ): boolean {
   return (
-    policy?.disableUpdates === true &&
-    !policy.emergency &&
-    !(currentVersion !== undefined && requiredMinimumVersion(policy, currentVersion) !== undefined)
+    !BRAND.updates ||
+    (policy?.disableUpdates === true &&
+      !policy.emergency &&
+      !(
+        currentVersion !== undefined && requiredMinimumVersion(policy, currentVersion) !== undefined
+      ))
   )
 }
 

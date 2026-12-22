@@ -5,6 +5,7 @@ import type {
 import type { RemotePairingFailureKind } from '../../../../shared/remote-runtime/pairing/remote-pairing-verification'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
+import { BRAND } from '../../../../shared/brand/brand'
 
 export function translateHostAccessLinkError(
   kind: HostAccessLinkErrorKind,
@@ -99,7 +100,7 @@ export function translateRemotePairingFailureDescription(
       return t(
         'auto.components.settings.RuntimeHostAccessForm.identityMismatchHelp',
         'Orca reached {{endpoint}}, but that host does not match this link. Generate a new link on the other host.',
-        { endpoint: endpoint ?? 'Orca' }
+        { endpoint: endpoint ?? BRAND.name }
       )
     case 'access-link-invalid':
       return t(
@@ -130,7 +131,7 @@ export function translateRemotePairingFailureDescription(
       return t(
         'auto.components.settings.RuntimeHostAccessForm.unavailableHelp',
         'Make sure Orca is running on the other host and that the network or SSH tunnel can reach {{endpoint}}.',
-        { endpoint: endpoint ?? 'Orca' }
+        { endpoint: endpoint ?? BRAND.name }
       )
   }
 }

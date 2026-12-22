@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { setRendererUiLanguage } from '@/i18n/i18n'
 import { formatCliUserFacingDetail } from './cli-user-facing-detail'
+import { brandText } from '../../../../shared/brand/brand'
 
 describe('formatCliUserFacingDetail', () => {
   afterEach(async () => {
@@ -14,12 +15,12 @@ describe('formatCliUserFacingDetail', () => {
       formatCliUserFacingDetail(
         'CLI registration is managed on the Orca server, not in the web browser.'
       )
-    ).toBe('CLI 註冊由 Orca 伺服器管理，而非在網頁瀏覽器中進行。')
+    ).toBe(brandText('CLI 註冊由 Orca 伺服器管理，而非在網頁瀏覽器中進行。'))
     expect(
       formatCliUserFacingDetail(
         '/usr/local/bin/orca does not point to the current Orca AppImage payload.'
       )
-    ).toBe('/usr/local/bin/orca 未指向目前的 Orca AppImage 內容。')
+    ).toBe(brandText('/usr/local/bin/orca 未指向目前的 Orca AppImage 內容。'))
     expect(
       formatCliUserFacingDetail(
         'Ubuntu is no longer an installed WSL distro, so nothing is registered in it.'

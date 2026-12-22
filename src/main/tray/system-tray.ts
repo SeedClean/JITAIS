@@ -8,6 +8,7 @@ import { buildTrayMenu, safeMenuAction } from './system-tray-menu'
 import { composeTrayAttentionIcon, tintTrayTemplateForAttention } from './tray-attention-icon'
 import { createMacMenuBarImage, stampMacDevBadge } from './mac-menu-bar-image'
 import { MacMenuBarTray, waitForMacMenuBarRetirement } from './mac-menu-bar-tray'
+import { BRAND } from '../../shared/brand/brand'
 
 import type { MenuBarQACommand } from './mac-menu-bar-protocol'
 import {
@@ -61,9 +62,9 @@ let nativeThemeUpdatedListener: (() => void) | null = null
 // Per-worktree tooltips distinguish concurrent dev instances.
 function baseTooltip(): string {
   if (!devIndicator) {
-    return 'Orca'
+    return BRAND.name
   }
-  return devIndicator.label ? `Orca DEV (${devIndicator.label})` : 'Orca DEV'
+  return devIndicator.label ? `${BRAND.name} DEV (${devIndicator.label})` : `${BRAND.name} DEV`
 }
 
 // Downscale the app image for Windows' 16px notification-area slot.

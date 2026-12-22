@@ -1,0 +1,20 @@
+{
+  "name": "Jais",
+  "appId": "com.seedclean.jais",
+  "company": "SeedClean",
+  "sourceName": "Orca",
+  "updates": false,
+  "portraitAvatars": true,
+  "terms": {
+    "en": {
+      "a bot": "an agent",
+      "A bot": "An agent",
+      "Bots": "Agents",
+      "Bot": "Agent",
+      "bots": "agents",
+      "bot": "agent"
+    },
+    "pt": { "Bots": "Agentes", "Bot": "Agente", "bots": "agentes", "bot": "agente" },
+    "es": { "Bots": "Agentes", "Bot": "Agente", "bots": "agentes", "bot": "agente" }
+  }
+}

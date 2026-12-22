@@ -36,6 +36,7 @@ import { installSecondaryWindowQuitCloseLifecycle } from './secondary-window-qui
 import { watchBrowserWindowReadiness } from '../../browser/guest-lifecycle/browser-main-window-readiness'
 import { mainProcessState } from '../../startup/main-process-state'
 import { closingWindowQuitsApp } from '../../startup/quit/window-all-closed-quit-policy'
+import { BRAND } from '../../../shared/brand/brand'
 
 function countOtherOpenBrowserWindows(window: BrowserWindow): number | null {
   if (typeof BrowserWindow?.getAllWindows !== 'function') {
@@ -250,7 +251,7 @@ export function createSecondaryFullWindowOpener(deps: {
     const trimmedTitle = params.title?.trim()
     const resolvedTitle = trimmedTitle
       ? translateMain('menu.windowTitleFormat', '{{title}} — Orca', { title: trimmedTitle })
-      : 'Orca'
+      : BRAND.name
     const win = openAppWindow({
       kind: params.kind,
       windowKey: params.windowKey,

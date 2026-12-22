@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { setRendererUiLanguage } from '@/i18n/i18n'
 import { HOST_COPY } from '../../../../shared/host-copy/host-copy'
 import { hostCopyMessageText, hostCopyStatusRowText } from './host-copy-text'
+import { brandText } from '../../../../shared/brand/brand'
 
 const PROVIDER_FRAME = { kind: 'unknown_content', payload: { head: '{}' } }
 
@@ -21,12 +22,14 @@ describe('fixed journal and command sentences', () => {
   it('reads the fallback row and the Pi warning in the UI language', async () => {
     const fallbackRow = { text: HOST_COPY.claudeUnrenderableContent, providerFrame: PROVIDER_FRAME }
     const piWarning = { text: HOST_COPY.piDialogTooLarge, tone: 'warning' }
-    expect(hostCopyStatusRowText(fallbackRow)).toBe(HOST_COPY.claudeUnrenderableContent)
-    expect(hostCopyStatusRowText(piWarning)).toBe(HOST_COPY.piDialogTooLarge)
+    expect(hostCopyStatusRowText(fallbackRow)).toBe(brandText(HOST_COPY.claudeUnrenderableContent))
+    expect(hostCopyStatusRowText(piWarning)).toBe(brandText(HOST_COPY.piDialogTooLarge))
     await setRendererUiLanguage('zh-Hant')
-    expect(hostCopyStatusRowText(fallbackRow)).toBe('Claude 傳送了 Orca 目前還無法顯示的內容')
+    expect(hostCopyStatusRowText(fallbackRow)).toBe(
+      brandText('Claude 傳送了 Orca 目前還無法顯示的內容')
+    )
     expect(hostCopyStatusRowText(piWarning)).toBe(
-      'Pi 要求的對話方塊過大，或超過可同時開啟的對話方塊上限，因此 Orca 已將其取消。'
+      brandText('Pi 要求的對話方塊過大，或超過可同時開啟的對話方塊上限，因此 Orca 已將其取消。')
     )
   })
 

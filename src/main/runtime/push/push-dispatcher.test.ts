@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { MobilePushRegistration } from '../../../shared/notifications/mobile-push-contract'
 import { PushDispatcher } from './push-dispatcher'
 import type { PushGatewayClient, PushSendNotification } from './push-gateway-client'
+import { brandText } from '../../../shared/brand/brand'
 
 describe('PushDispatcher', () => {
   const NOW = Date.UTC(2026, 0, 1)
@@ -120,8 +121,8 @@ describe('PushDispatcher', () => {
 
     expect(sent).toHaveLength(1)
     expect(sent[0]).toMatchObject({
-      title: 'Orca',
-      body: 'An agent finished. Open Orca to view.'
+      title: brandText('Orca'),
+      body: brandText('An agent finished. Open Orca to view.')
     })
     expect(sent[0]).not.toHaveProperty('worktreeId')
     expect(sent[0]).not.toHaveProperty('paneKey')
@@ -205,17 +206,17 @@ describe('PushDispatcher', () => {
       {
         source: 'agent-task-complete',
         agentState: 'needs-input',
-        body: 'An agent needs your attention. Open Orca to view.'
+        body: brandText('An agent needs your attention. Open Orca to view.')
       },
       {
         source: 'terminal-bell',
         agentState: null,
-        body: 'New notification. Open Orca to view.'
+        body: brandText('New notification. Open Orca to view.')
       },
       {
         source: 'plugin',
         agentState: null,
-        body: 'New notification. Open Orca to view.'
+        body: brandText('New notification. Open Orca to view.')
       }
     ])
   })

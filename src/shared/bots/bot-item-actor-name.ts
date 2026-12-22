@@ -2,6 +2,7 @@
 // the maker, or another agent.
 import type { Bot } from '../bot-types'
 import type { BotItem, BotItemActor, BotItemEvent } from './bot-items'
+import { BRAND } from '../brand/brand'
 
 type Translate = (key: string, fallback: string, values?: Record<string, unknown>) => string
 
@@ -31,7 +32,7 @@ export function botItemActorName(
       return looking ? (looking.ownerName ?? t('bots.items.filter.owner', 'Owner')) : you
     }
     case 'orca':
-      return 'Orca'
+      return BRAND.name
     case 'bot':
       if (event.actor.botId === item.owner.botId) {
         return item.owner.name ?? ''

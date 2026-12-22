@@ -1,4 +1,5 @@
 import type { App } from 'electron'
+import { BRAND } from '../../../shared/brand/brand'
 
 /**
  * Registers `orca://` with Windows, which NSIS installs leave unregistered; macOS reads it from
@@ -10,6 +11,10 @@ export function registerOrcaProtocolClient(
   options: { platform: NodeJS.Platform; desktopLaunch: boolean }
 ): boolean {
   if (options.platform !== 'win32' || !app.isPackaged || !options.desktopLaunch) {
+    return false
+  }
+  // A rebrand shares orca:// with Orca on the same machine; never take the handler from it.
+  if (BRAND.name !== BRAND.sourceName) {
     return false
   }
   if (app.isDefaultProtocolClient('orca')) {

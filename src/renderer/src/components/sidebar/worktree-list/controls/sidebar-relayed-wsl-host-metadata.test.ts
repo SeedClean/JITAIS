@@ -5,6 +5,7 @@ import { toRuntimeExecutionHostId } from '../../../../../../shared/execution-hos
 import { setRelayedWslHosts } from '../../../../../../shared/remote-runtime/relay/relayed-wsl-hosts'
 import type { RelayedWslHostView } from '../../../../../../shared/remote-runtime/relay/relayed-wsl-host-view'
 import { relayedWslHostMetadata } from './sidebar-relayed-wsl-host-metadata'
+import { brandText } from '../../../../../../shared/brand/brand'
 
 const view: RelayedWslHostView = {
   environmentId: 'relayed-wsl:win:Ubuntu',
@@ -21,7 +22,7 @@ afterEach(() => setRelayedWslHosts([]))
 it('tells a stopped host’s user to start it in Orca on its machine', () => {
   setRelayedWslHosts([{ ...view, stopped: true }])
   expect(relayedWslHostMetadata({ id, health: 'disconnected' }, translate)).toBe(
-    'Stopped. Start it in Orca on Desk PC'
+    brandText('Stopped. Start it in Orca on Desk PC')
   )
 })
 

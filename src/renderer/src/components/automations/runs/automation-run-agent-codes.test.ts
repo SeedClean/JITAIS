@@ -5,6 +5,7 @@ import {
   type AutomationAgentNamedFailureCode
 } from '../../../../../shared/automations/history/automation-run-failure-copy'
 import { automationRunErrorText } from './automation-run-error-copy'
+import { brandText } from '../../../../../shared/brand/brand'
 
 // A name with replacement tokens proves substitution is one literal pass.
 const agent = 'Codex $& {{agent}}'
@@ -83,9 +84,9 @@ describe('automation run outcomes that name the agent', () => {
 
   it.each(SENT_ENGLISH)('%s reads in the UI language', async (code, english, zhHant) => {
     const run = automationRunFailure(code, { agent })
-    expect(automationRunErrorText(run)).toBe(english)
+    expect(automationRunErrorText(run)).toBe(brandText(english))
     await setRendererUiLanguage('zh-Hant')
-    expect(automationRunErrorText(run)).toBe(zhHant)
+    expect(automationRunErrorText(run)).toBe(brandText(zhHant))
   })
 
   it('keeps the missing command line in its English and translation', async () => {

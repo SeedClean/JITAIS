@@ -19,6 +19,7 @@ import {
 import { statusOf } from './bot-items-rows'
 import type { BotItemEventRecord, BotItemRecord } from './bot-items-schema'
 import { BOT_ITEM_WAITING_CHECK_BACK_WHY } from './bot-item-waiting-check-back'
+import { BRAND } from '../../shared/brand/brand'
 
 const STATUS_WORDS: Record<BotItemStatus, string> = {
   planned: 'Planned',
@@ -72,7 +73,7 @@ export function botItemChangeMail(
           ? 'Your other chat'
           : (reassignedFromName(lead?.event, actor.botId) ?? 'Another agent')
         : actor?.kind === 'orca'
-          ? 'Orca'
+          ? BRAND.name
           : null
   const lines = changes.flatMap((change) => {
     const what = changeWords(change.event)

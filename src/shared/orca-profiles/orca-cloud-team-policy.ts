@@ -3,6 +3,7 @@ import type { OrcaCloudCapabilities } from './orca-cloud-capabilities'
 import type { OrcaProfileAuthStatus } from './orca-profiles'
 
 import type { OrcaCloudTeamPolicy } from './orca-cloud-team-policy-schema'
+import { BRAND } from '../brand/brand'
 
 export type { RequiredPluginRule, OrcaCloudTeamPolicy } from './orca-cloud-team-policy-schema'
 
@@ -87,6 +88,9 @@ export function teamDisablesUpdatesFor(
   policy: Pick<OrcaCloudTeamPolicy, 'disableUpdates' | 'minimumVersion'> | undefined,
   currentVersion: string | null
 ): boolean {
+  if (!BRAND.updates) {
+    return true
+  }
   if (policy?.disableUpdates !== true) {
     return false
   }

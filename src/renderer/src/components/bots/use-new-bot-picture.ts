@@ -98,8 +98,8 @@ export function useNewBotPicture(
   const t = useTranslate()
   const [choiceKey] = useState(newAvatarDraftKey)
   const [dirty, setDirty] = useState(false)
-  // Without a shared picture or a proposed mascot, the bot opens on a person's portrait.
-  const [portrait] = useState(() => (initialUpload || mascot ? undefined : randomBotPortrait()))
+  // Without a shared picture, the bot opens on a person's portrait, even over a proposed mascot.
+  const [portrait] = useState(() => (initialUpload ? undefined : randomBotPortrait()))
   const firstUpload = initialUpload ?? portrait
   const [value, setValue] = useState<BotPictureValue>(() =>
     firstUpload ? { kind: 'custom' } : firstMascot(mascot)
